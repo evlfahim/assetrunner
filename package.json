@@ -2,11 +2,12 @@
   "name": "assetrunner",
   "version": "1.0.0",
   "description": "Local browser runner that plays a game/level while every sprite, texture, and level asset is inspected live, with asset provenance recorded as the decision mechanic.",
-  "main": "index.js",
+  "main": "dist/src/core/index.js",
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
-    "dev": "vitest"
+    "dev": "vitest",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",

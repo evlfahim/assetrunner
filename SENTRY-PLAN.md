@@ -27,7 +27,7 @@ Keep src/core/ free of DOM and UI imports; expose it as an ESM/CJS package with 
 
 ## Steps
 - [x] 1. npm init -y && npm i -D typescript vitest @types/node && npx tsc --init && npm test -- --run
-- [ ] 2. Create src/core/{archive,provenance,runner,decisions}.ts and test/*.test.ts; add npm scripts for build, test, and dev
+- [x] 2. Create src/core/{archive,provenance,runner,decisions}.ts and test/*.test.ts; add npm scripts for build, test, and dev
 - [ ] 3. Implement archive indexing: scan a .zip/.pak/.assets file, list entries, compute sha256, and record source archive, path, size, and license
 - [ ] 4. Implement asset API: listAssets(filter), getAsset(id), and provenance(id) with unit tests
 - [ ] 5. Implement local runner: serve the game/level, stream asset load/inspect events to the browser, and expose a run session id
