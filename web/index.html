@@ -1,5 +1,46 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>AssetRunner</title></head>
-<body><h1>AssetRunner</h1><p>Runner starting… (UI lands in step 7)</p></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AssetRunner</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>AssetRunner</h1>
+  <div id="session-badge" class="badge">session: …</div>
+</header>
+<main>
+  <section class="panel" id="inspector">
+    <h2>Asset Inspector</h2>
+    <div class="filters">
+      <input id="filter-path" type="search" placeholder="path…">
+      <input id="filter-ext" type="text" placeholder=".png" size="6">
+      <button id="btn-refresh">Refresh</button>
+    </div>
+    <ul id="asset-list"></ul>
+    <div id="asset-detail" class="detail">Select an asset to inspect.</div>
+  </section>
+  <section class="panel" id="game">
+    <h2>Game</h2>
+    <canvas id="game-canvas" width="640" height="360"></canvas>
+    <div id="run-config" class="run-config">level: … · seed: … · palette: … · difficulty: …</div>
+    <div class="game-actions">
+      <button id="btn-load">Load asset</button>
+      <button id="btn-inspect">Inspect asset</button>
+      <button id="btn-end">End run</button>
+    </div>
+  </section>
+  <section class="panel" id="ledger">
+    <h2>Provenance Ledger</h2>
+    <ul id="ledger-list"></ul>
+  </section>
+  <section class="panel" id="decisions">
+    <h2>Decision Log</h2>
+    <ul id="decision-list"></ul>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
 </html>

@@ -119,6 +119,9 @@ export function createRunnerServer(opts: RunnerServerOptions): Server {
         session.end();
         return sendJson(res, 200, { ok: true, sessionId: session.sessionId });
       }
+      if (path === '/api/ledger' && req.method === 'GET') {
+        return sendJson(res, 200, { events: ledger ? [...ledger.all()] : [] });
+      }
       if (path === '/api/decisions' && req.method === 'GET') {
         return sendJson(res, 200, { decisions: decisions ? [...decisions.all()] : [] });
       }

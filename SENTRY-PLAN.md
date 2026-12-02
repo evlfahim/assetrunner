@@ -32,7 +32,7 @@ Keep src/core/ free of DOM and UI imports; expose it as an ESM/CJS package with 
 - [x] 4. Implement asset API: listAssets(filter), getAsset(id), and provenance(id) with unit tests
 - [x] 5. Implement local runner: serve the game/level, stream asset load/inspect events to the browser, and expose a run session id
 - [x] 6. Implement decision loop: on inspect or run events, choose the next run (level, seed, palette, difficulty) and append a provenance-linked decision
-- [ ] 7. Build the web UI: asset inspector panel, game canvas, provenance ledger, and decision log wired to the core via the local server
+- [x] 7. Build the web UI: asset inspector panel, game canvas, provenance ledger, and decision log wired to the core via the local server
 - [ ] 8. Add CLI: asset-runner run ./assets/level.zip --port 5173 --out decisions.json
 - [ ] 9. Add tests for provenance, decision logging, and archive filtering; run npm test
 - [ ] 10. Add plugin adapter: export core as ESM/CJS, add asset-runner.plugin.json with hooks and manifest, and verify import from a sample consumer
