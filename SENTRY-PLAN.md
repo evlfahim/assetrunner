@@ -26,7 +26,7 @@ TypeScript + Node.js core, plain HTML/CSS/JS browser UI, local static server, vi
 Keep src/core/ free of DOM and UI imports; expose it as an ESM/CJS package with hooks onAssetInspect, onAssetRun, onDecision, and a plugin manifest (asset-runner.plugin.json) so editors, game engines, or CI can wrap the same core without changing the UI
 
 ## Steps
-- [ ] 1. npm init -y && npm i -D typescript vitest @types/node && npx tsc --init && npm test -- --run
+- [x] 1. npm init -y && npm i -D typescript vitest @types/node && npx tsc --init && npm test -- --run
 - [ ] 2. Create src/core/{archive,provenance,runner,decisions}.ts and test/*.test.ts; add npm scripts for build, test, and dev
 - [ ] 3. Implement archive indexing: scan a .zip/.pak/.assets file, list entries, compute sha256, and record source archive, path, size, and license
 - [ ] 4. Implement asset API: listAssets(filter), getAsset(id), and provenance(id) with unit tests
