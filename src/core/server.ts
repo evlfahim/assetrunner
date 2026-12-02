@@ -4,13 +4,14 @@ import { join, extname } from 'node:path';
 import type { RunSession } from './runner.js';
 import type { AssetCatalog } from './assets.js';
 import type { ProvenanceLedger } from './provenance.js';
-import type { DecisionLog } from './decisions.js';
+import type { DecisionLog, DecisionEngine } from './decisions.js';
 
 export interface RunnerServerOptions {
   catalog: AssetCatalog;
   session: RunSession;
   ledger?: ProvenanceLedger;
   decisions?: DecisionLog;
+  decisionEngine?: DecisionEngine;
   webRoot?: string;
 }
 
@@ -37,7 +38,7 @@ async function readBody(req: IncomingMessage): Promise<string> {
 }
 
 export function createRunnerServer(opts: RunnerServerOptions): Server {
-  const { catalog, session, ledger, decisions, webRoot } = opts;
+  const { catalog, session, ledger, decisions, decisionEngine, webRoot } = opts;
   const sseClients = new Set<ServerResponse>();
 
   const broadcast = (event: unknown) => {
@@ -94,7 +95,8 @@ export function createRunnerServer(opts: RunnerServerOptions): Server {
             ...(asset?.sourceArchive ? { sourceArchive: asset.sourceArchive } : {}),
           });
         }
-        return sendJson(res, 200, { ok: true, sessionId: session.sessionId });
+        const decision = decisionEngine?.handleEvent('inspect', assetId, session.config);
+        return sendJson(res, 200, { ok: true, sessionId: session.sessionId, decision });
       }
       if (path === '/api/load' && req.method === 'POST') {
         const body = JSON.parse(await readBody(req) || '{}');
@@ -110,7 +112,8 @@ export function createRunnerServer(opts: RunnerServerOptions): Server {
             ...(asset?.sourceArchive ? { sourceArchive: asset.sourceArchive } : {}),
           });
         }
-        return sendJson(res, 200, { ok: true, sessionId: session.sessionId });
+        const decision = decisionEngine?.handleEvent('run', assetId, session.config);
+        return sendJson(res, 200, { ok: true, sessionId: session.sessionId, decision });
       }
       if (path === '/api/end' && req.method === 'POST') {
         session.end();

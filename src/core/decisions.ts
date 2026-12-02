@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { RunConfig } from './runner.js';
+import type { ProvenanceLedger } from './provenance.js';
+import type { AssetCatalog } from './assets.js';
 
 export interface Decision {
   id: string;
@@ -41,4 +43,49 @@ export class DecisionLog {
   private decisions: Decision[] = [];
   add(d: Decision): Decision { this.decisions.push(d); return d; }
   all(): readonly Decision[] { return this.decisions; }
+}
+
+/**
+ * Decision loop: on inspect/run events, choose the next run and append a
+ * provenance-linked decision.
+ */
+export class DecisionEngine {
+  private readonly inspected = new Set<string>();
+
+  constructor(
+    private readonly log: DecisionLog,
+    private readonly ledger?: ProvenanceLedger,
+    private readonly catalog?: AssetCatalog,
+  ) {}
+
+  get inspectedAssetIds(): readonly string[] { return [...this.inspected]; }
+
+  handleEvent(type: 'inspect' | 'run', assetId: string, current: RunConfig): Decision {
+    if (type === 'inspect' && assetId) this.inspected.add(assetId);
+    const decision = decideNextRun({
+      current,
+      inspectedAssetIds: [...this.inspected],
+      lastEventType: type,
+    });
+    this.log.add(decision);
+    if (this.ledger) {
+      const hashes: Record<string, string> = {};
+      let sourceArchive: string | undefined;
+      for (const id of decision.assetIds) {
+        const asset = this.catalog?.getAsset(id);
+        if (asset) {
+          hashes[id] = asset.sha256;
+          sourceArchive = sourceArchive ?? asset.sourceArchive;
+        }
+      }
+      this.ledger.record({
+        type: 'decision',
+        assetIds: decision.assetIds,
+        hashes,
+        ...(sourceArchive ? { sourceArchive } : {}),
+        detail: decision.reason,
+      });
+    }
+    return decision;
+  }
 }
