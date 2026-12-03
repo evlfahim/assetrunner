@@ -114,6 +114,7 @@ export function createRunnerServer(opts: RunnerServerOptions): Server {
         }
         const assetId = String(body.assetId ?? '');
         if (!assetId) return sendJson(res, 400, { error: 'assetId required' });
+        if (!catalog.getAsset(assetId)) return sendJson(res, 404, { error: 'asset not found', assetId });
         session.emitAssetLoad(assetId);
         if (ledger) {
           const asset = catalog.getAsset(assetId);

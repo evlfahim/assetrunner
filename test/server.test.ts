@@ -57,3 +57,26 @@ describe('inspect endpoint edge cases', () => {
     expect(r400b.status).toBe(400);
   });
 });
+
+describe('load endpoint decision', () => {
+  let close: (() => Promise<void>) | undefined;
+  afterEach(async () => { await close?.(); close = undefined; });
+
+  it('decision references the loaded asset id', async () => {
+    const { DecisionLog, DecisionEngine } = await import('../src/core/decisions.js');
+    const ledger = new ProvenanceLedger();
+    const catalog = AssetCatalog.fromEntries(entries, ledger);
+    const session = createRunSession({ level: 'l', seed: 1, palette: 'default', difficulty: 'normal' });
+    const decisions = new DecisionLog();
+    const engine = new DecisionEngine(decisions, ledger, catalog);
+    const handle = await startRunner({ catalog, session, ledger, decisions, decisionEngine: engine, port: 0 });
+    close = handle.close;
+    const base = `http://127.0.0.1:${handle.port}`;
+
+    const res = await fetch(`${base}/api/load`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ assetId: 'a::x.png' }) });
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.decision.assetIds).toContain('a::x.png');
+    expect(body.decision.reason).toContain('a::x.png');
+  });
+});

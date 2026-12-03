@@ -29,7 +29,9 @@ export function decideNextRun(ctx: DecisionContext): Decision {
   const difficulty = DIFFICULTIES[inspected.length % DIFFICULTIES.length] ?? 'normal';
   const reason = inspected.length === 0
     ? 'No assets inspected yet; keeping current level with new seed.'
-    : `Inspected ${inspected.length} asset(s); advancing to ${level}/${difficulty} with palette ${palette}.`;
+    : ctx.lastEventType === 'run'
+      ? `Loaded asset ${inspected[inspected.length - 1]}; advancing to ${level}/${difficulty} with palette ${palette}.`
+      : `Inspected ${inspected.length} asset(s); advancing to ${level}/${difficulty} with palette ${palette}.`;
   return {
     id: randomUUID(),
     reason,
@@ -62,9 +64,12 @@ export class DecisionEngine {
 
   handleEvent(type: 'inspect' | 'run', assetId: string, current: RunConfig): Decision {
     if (type === 'inspect' && assetId) this.inspected.add(assetId);
+    const ids = type === 'inspect'
+      ? [...this.inspected]
+      : [...new Set([...this.inspected, ...(assetId ? [assetId] : [])])];
     const decision = decideNextRun({
       current,
-      inspectedAssetIds: [...this.inspected],
+      inspectedAssetIds: ids,
       lastEventType: type,
     });
     this.log.add(decision);
