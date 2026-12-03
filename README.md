@@ -1,8 +1,18 @@
 # AssetRunner
 
-A local browser runner that plays a game/level while every sprite, texture, and level asset is inspected live, with asset provenance recorded as the decision mechanic.
+A local browser runner that plays a game/level while every sprite, texture, and level asset is inspected live — with asset provenance recorded as the decision mechanic.
 
-Generic browser runners only report pass/fail; AssetRunner makes **asset provenance the mechanic**: every inspect/run/decision event stores asset ids, sha256 hashes, and source archive, and each inspection drives the next run (level, difficulty, palette, seed).
+> Generic browser runners only report pass/fail. AssetRunner makes **asset provenance the mechanic**: every inspect/run/decision event stores asset ids, sha256 hashes, and source archive, and each inspection drives the next run (level, difficulty, palette, seed).
+
+## Why AssetRunner?
+
+| Tool | What it does | What it misses |
+| --- | --- | --- |
+| Generic browser runners | Report pass/fail | No asset provenance |
+| wasm-server-runner | Serves files | Provenance is not a first-class mechanic |
+| browserstack-runner / testplane | Browser execution | No game-asset lineage |
+| PerfMonkeyCo/browser-perf-runner | Measures performance | Inspection is not tied to decisions |
+| **AssetRunner** | Plays the level while every asset is inspected live | — |
 
 ## Features
 
@@ -14,16 +24,14 @@ Generic browser runners only report pass/fail; AssetRunner makes **asset provena
 - **Core/UI separation**: the core is a plugin-ready ESM/CJS package
 - **Exportable** `decisions.json` and asset manifest for review
 
-## Requirements
-
-- Node.js 20+
-
 ## Install
 
 ```bash
 npm install
 npm run build
 ```
+
+Requires Node.js 20+.
 
 ## Run locally
 
@@ -44,6 +52,7 @@ CLI options:
 - `--port, -p` — port to listen on (default `5173`)
 - `--out, -o` — write `decisions.json` on exit
 - `--host` — host to bind (default `127.0.0.1`)
+- `--version, -v` — print version and exit
 
 ## Inspect assets
 
@@ -107,7 +116,7 @@ session.start();
 
 Hooks: `onAssetInspect`, `onAssetRun`, `onDecision`. See `examples/consumer/` for a runnable ESM (`consumer.mjs`) and CJS (`consumer.cjs`) consumer.
 
-## Development
+## Tests
 
 ```bash
 npm test          # vitest
