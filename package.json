@@ -7,7 +7,9 @@
     "build": "tsc",
     "test": "vitest run",
     "dev": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "cli": "node dist/src/cli.js",
+    "start": "node dist/src/cli.js run ./assets/level.zip --port 5173 --out decisions.json"
   },
   "keywords": [],
   "author": "",
@@ -20,5 +22,8 @@
   "type": "module",
   "dependencies": {
     "jszip": "^3.10.2"
+  },
+  "bin": {
+    "asset-runner": "dist/src/cli.js"
   }
 }

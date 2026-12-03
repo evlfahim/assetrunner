@@ -7,6 +7,7 @@ import type { ProvenanceLedger } from './provenance.js';
 import type { DecisionLog, DecisionEngine } from './decisions.js';
 
 export interface RunnerServerOptions {
+  host?: string;
   catalog: AssetCatalog;
   session: RunSession;
   ledger?: ProvenanceLedger;
@@ -156,7 +157,7 @@ export interface RunnerHandle {
 export async function startRunner(opts: RunnerServerOptions & { port?: number }): Promise<RunnerHandle> {
   const server = createRunnerServer(opts);
   const port = opts.port ?? 0;
-  await new Promise<void>((resolve) => server.listen(port, '127.0.0.1', resolve));
+  await new Promise<void>((resolve) => server.listen(port, opts.host ?? '127.0.0.1', resolve));
   const addr = server.address();
   const actualPort = typeof addr === 'object' && addr ? addr.port : port;
   opts.session.start();
