@@ -83,9 +83,15 @@ export function createRunnerServer(opts: RunnerServerOptions): Server {
         return;
       }
       if (path === '/api/inspect' && req.method === 'POST') {
-        const body = JSON.parse(await readBody(req) || '{}');
+        let body: any;
+        try {
+          body = JSON.parse(await readBody(req) || '{}');
+        } catch {
+          return sendJson(res, 400, { error: 'invalid JSON body' });
+        }
         const assetId = String(body.assetId ?? '');
         if (!assetId) return sendJson(res, 400, { error: 'assetId required' });
+        if (!catalog.getAsset(assetId)) return sendJson(res, 404, { error: 'asset not found', assetId });
         session.emitAssetInspect(assetId);
         if (ledger) {
           const asset = catalog.getAsset(assetId);
@@ -100,7 +106,12 @@ export function createRunnerServer(opts: RunnerServerOptions): Server {
         return sendJson(res, 200, { ok: true, sessionId: session.sessionId, decision });
       }
       if (path === '/api/load' && req.method === 'POST') {
-        const body = JSON.parse(await readBody(req) || '{}');
+        let body: any;
+        try {
+          body = JSON.parse(await readBody(req) || '{}');
+        } catch {
+          return sendJson(res, 400, { error: 'invalid JSON body' });
+        }
         const assetId = String(body.assetId ?? '');
         if (!assetId) return sendJson(res, 400, { error: 'assetId required' });
         session.emitAssetLoad(assetId);

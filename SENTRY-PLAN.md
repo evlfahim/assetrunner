@@ -39,5 +39,5 @@ Keep src/core/ free of DOM and UI imports; expose it as an ESM/CJS package with 
 - [x] 11. Write README with how to install, run locally, inspect assets, export decisions.json, and turn AssetRunner into a plugin
 - [x] 12. Ship a sample assets/level.zip (or graceful empty-archive fallback) and a friendly ENOENT message in the CLI
 - [x] 13. Make CLI errors print a clean 'Error: <reason>' and exit non-zero; fix --version handling
-- [ ] 14. Return 404 for unknown assetId on /api/inspect and 400 for invalid JSON
+- [x] 14. Return 404 for unknown assetId on /api/inspect and 400 for invalid JSON
 - [ ] 15. Make /api/load decisions reference the loaded asset id

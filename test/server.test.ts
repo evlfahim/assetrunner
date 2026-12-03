@@ -34,3 +34,26 @@ describe('runner server', () => {
     expect(prov.events.length).toBeGreaterThan(0);
   });
 });
+
+describe('inspect endpoint edge cases', () => {
+  let close: (() => Promise<void>) | undefined;
+  afterEach(async () => { await close?.(); close = undefined; });
+
+  it('returns 404 for unknown assetId and 400 for invalid JSON', async () => {
+    const ledger = new ProvenanceLedger();
+    const catalog = AssetCatalog.fromEntries(entries, ledger);
+    const session = createRunSession({ level: 'l', seed: 1, palette: 'default', difficulty: 'normal' });
+    const handle = await startRunner({ catalog, session, ledger, port: 0 });
+    close = handle.close;
+    const base = `http://127.0.0.1:${handle.port}`;
+
+    const r404 = await fetch(`${base}/api/inspect`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ assetId: 'nope::missing.png' }) });
+    expect(r404.status).toBe(404);
+
+    const r400 = await fetch(`${base}/api/inspect`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: 'not json{' });
+    expect(r400.status).toBe(400);
+
+    const r400b = await fetch(`${base}/api/load`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: 'not json{' });
+    expect(r400b.status).toBe(400);
+  });
+});
