@@ -86,7 +86,18 @@ export async function main(argv: string[]): Promise<number> {
   }
 
   const ledger = new ProvenanceLedger();
-  const catalog = await AssetCatalog.fromArchive(args.archive, ledger);
+  let catalog: AssetCatalog;
+  try {
+    catalog = await AssetCatalog.fromArchive(args.archive, ledger);
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException)?.code;
+    if (code === 'ENOENT') {
+      console.error(`Error: archive not found: ${args.archive}`);
+      console.error('Tip: pass a .zip/.pak/.assets file or a directory (e.g. ./assets/level.zip).');
+      return 2;
+    }
+    throw err;
+  }
   const decisions = new DecisionLog();
   const decisionEngine = new DecisionEngine(decisions, ledger, catalog);
   const session = createRunSession({ level: 'level-1', seed: 1, palette: 'default', difficulty: 'normal' });
