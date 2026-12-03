@@ -1,0 +1,10 @@
+{
+  "name": "assetrunner",
+  "version": "1.0.0",
+  "description": "Local browser runner that plays a game/level while every sprite, texture, and level asset is inspected live, with asset provenance recorded as the decision mechanic.",
+  "entry": "./dist/src/core/index.js",
+  "types": "./dist/src/core/index.d.ts",
+  "hooks": ["onAssetInspect", "onAssetRun", "onDecision"],
+  "capabilities": ["archive-index", "asset-inspect", "provenance", "decision-loop", "runner"],
+  "license": "MIT"
+}

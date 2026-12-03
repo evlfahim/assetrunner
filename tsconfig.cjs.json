@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "outDir": "dist/cjs",
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "rootDir": "src",
+    "verbatimModuleSyntax": false
+  },
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "src/cli.ts"
+  ]
+}
