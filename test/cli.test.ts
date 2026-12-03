@@ -23,3 +23,16 @@ describe('CLI arg parsing', () => {
     expect(parseArgs(['help']).help).toBe(true);
   });
 });
+
+describe('CLI version and errors', () => {
+  it('parses --version', () => {
+    const args = parseArgs(['--version']);
+    expect(args.version).toBe(true);
+  });
+
+  it('parses --version after run', () => {
+    const args = parseArgs(['run', 'a.zip', '--version']);
+    expect(args.version).toBe(true);
+    expect(args.command).toBe('run');
+  });
+});

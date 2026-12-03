@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { writeFile } from 'node:fs/promises';
+import { writeFile, readFile } from 'node:fs/promises';
 import { AssetCatalog } from './core/assets.js';
 import { ProvenanceLedger } from './core/provenance.js';
 import { DecisionLog, DecisionEngine } from './core/decisions.js';
@@ -13,10 +13,11 @@ export interface CliArgs {
   out?: string | undefined;
   host: string;
   help: boolean;
+  version: boolean;
 }
 
 export function parseArgs(argv: string[]): CliArgs {
-  const args: CliArgs = { command: '', port: 5173, host: '127.0.0.1', help: false };
+  const args: CliArgs = { command: '', port: 5173, host: '127.0.0.1', help: false, version: false };
   const rest = [...argv];
   if (rest[0] === 'run') {
     args.command = 'run';
@@ -25,6 +26,10 @@ export function parseArgs(argv: string[]): CliArgs {
   } else if (rest[0] === '--help' || rest[0] === '-h' || rest[0] === 'help') {
     args.help = true;
     args.command = 'help';
+    return args;
+  } else if (rest[0] === '--version' || rest[0] === '-v') {
+    args.version = true;
+    args.command = 'version';
     return args;
   } else {
     args.command = rest.shift() ?? '';
@@ -36,7 +41,7 @@ export function parseArgs(argv: string[]): CliArgs {
     else if (a === '--out' || a === '-o') args.out = rest[++i];
     else if (a === '--host') args.host = rest[++i] ?? '127.0.0.1';
     else if (a === '--help' || a === '-h') args.help = true;
-    else if (a === '--version' || a === '-v') args.help = true;
+    else if (a === '--version' || a === '-v') args.version = true;
     else throw new Error(`Unknown argument: ${a}`);
   }
   return args;
@@ -66,16 +71,28 @@ export async function main(argv: string[]): Promise<number> {
   try {
     args = parseArgs(argv);
   } catch (err) {
-    console.error(String(err instanceof Error ? err.message : err));
+    console.error(`Error: ${err instanceof Error ? err.message : String(err)}`);
     console.error(HELP);
     return 2;
+  }
+  if (args.version) {
+    const candidates = ['../package.json', '../../package.json'];
+    let version = '0.0.0';
+    for (const rel of candidates) {
+      try {
+        const pkg = JSON.parse(await readFile(new URL(rel, import.meta.url), 'utf8'));
+        if (pkg && typeof pkg.version === 'string') { version = pkg.version; break; }
+      } catch { /* try next */ }
+    }
+    console.log(version);
+    return 0;
   }
   if (args.help || args.command === 'help') {
     console.log(HELP);
     return 0;
   }
   if (args.command !== 'run') {
-    console.error(`Unknown command: ${args.command || '(none)'}`);
+    console.error(`Error: unknown command: ${args.command || '(none)'}`);
     console.error(HELP);
     return 2;
   }
@@ -145,7 +162,7 @@ if (isMain) {
   main(process.argv.slice(2)).then(code => {
     if (code !== 0) process.exit(code);
   }).catch(err => {
-    console.error(err);
+    console.error(`Error: ${err instanceof Error ? err.message : String(err)}`);
     process.exit(1);
   });
 }
