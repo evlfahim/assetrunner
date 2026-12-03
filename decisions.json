@@ -1,0 +1,65 @@
+{
+  "sessionId": "73602d3e-ba1e-4cde-92d6-f01dfc68d9dc",
+  "archive": "./assets/level.zip",
+  "assets": [
+    {
+      "id": "level.zip::LICENSE",
+      "path": "LICENSE",
+      "size": 44,
+      "sha256": "285d877d9928375febe95ecefbd5b6a62a5625c6ff39413adef4158d325129ae",
+      "license": "MIT",
+      "sourceArchive": "./assets/level.zip"
+    },
+    {
+      "id": "level.zip::sprites/player.png",
+      "path": "sprites/player.png",
+      "size": 15,
+      "sha256": "cca6881582004e946525c18a86adbc70496ea73bb382dd7e748eb9a989bb64cf",
+      "license": "MIT",
+      "sourceArchive": "./assets/level.zip"
+    },
+    {
+      "id": "level.zip::sprites/enemy.png",
+      "path": "sprites/enemy.png",
+      "size": 14,
+      "sha256": "c023f626211610c564860b0297fdc530e785368be796e7a63f1192a2a5b13241",
+      "license": "MIT",
+      "sourceArchive": "./assets/level.zip"
+    },
+    {
+      "id": "level.zip::textures/ground.png",
+      "path": "textures/ground.png",
+      "size": 15,
+      "sha256": "208351aa89731b090aa0dc2913f8b6976fe768a6d236a95379d452af6ec179ec",
+      "license": "MIT",
+      "sourceArchive": "./assets/level.zip"
+    },
+    {
+      "id": "level.zip::textures/sky.png",
+      "path": "textures/sky.png",
+      "size": 12,
+      "sha256": "ab6efc6882d0ac586b8ef70cad5395753b2a72fe277a0d5a9ccfdbc7d3e3ff8d",
+      "license": "MIT",
+      "sourceArchive": "./assets/level.zip"
+    },
+    {
+      "id": "level.zip::levels/level-1.json",
+      "path": "levels/level-1.json",
+      "size": 95,
+      "sha256": "72b34679168398ca81fb411c985d256efffab26d5adb843d65b94ca7e9265454",
+      "license": "MIT",
+      "sourceArchive": "./assets/level.zip"
+    },
+    {
+      "id": "level.zip::levels/level-2.json",
+      "path": "levels/level-2.json",
+      "size": 96,
+      "sha256": "026423dde04b195464848afbfc095e8ae2b3a965fd57666687b3a84d4c9df0e0",
+      "license": "MIT",
+      "sourceArchive": "./assets/level.zip"
+    }
+  ],
+  "decisions": [],
+  "ledger": [],
+  "exportedAt": "2026-12-03T00:22:50.898Z"
+}
